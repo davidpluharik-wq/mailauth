@@ -1,5 +1,7 @@
 # mailauth
 
+[![CI](https://github.com/davidpluharik-wq/mailauth/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/davidpluharik-wq/mailauth/actions/workflows/ci.yml)
+
 `mailauth` is an offline SPF, DKIM and DMARC policy linter. It reads a small
 zone-style file of `IN TXT` records (optionally with a JSON DNS snapshot), checks
 every SPF, DKIM selector and DMARC record it finds, and reports stable finding
