@@ -1,0 +1,2 @@
+; One clean record used for a zero-findings example.
+clean.example.test. 300 IN TXT "v=spf1 ip4:192.0.2.0/24 -all"

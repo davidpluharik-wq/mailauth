@@ -1,0 +1,20 @@
+{
+  "_spf.example.test": {
+    "txt": [
+      "v=spf1 ip4:203.0.113.0/24 -all"
+    ]
+  },
+  "example.test": {
+    "a": [
+      "192.0.2.10"
+    ],
+    "mx": [
+      "mail.example.test"
+    ]
+  },
+  "mail.example.test": {
+    "a": [
+      "192.0.2.20"
+    ]
+  }
+}

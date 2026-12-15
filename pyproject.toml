@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mailauth"
+version = "0.1.0"
+description = "Offline SPF, DKIM and DMARC policy linter: TXT record parsing, SPF lookup counting, DMARC tag checks and DKIM key decoding."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "David Pluhařík" }]
+keywords = ["email", "spf", "dkim", "dmarc", "dns", "lint", "security", "cli"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Communications :: Email",
+  "Topic :: Security",
+  "Topic :: Utilities",
+  "Typing :: Typed",
+]
+
+[project.scripts]
+mailauth = "mailauth.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/davidpluharik-wq/mailauth"
+Changelog = "https://github.com/davidpluharik-wq/mailauth/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["mailauth"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mailauth"]
+
+[tool.setuptools.package-data]
+mailauth = ["py.typed"]
