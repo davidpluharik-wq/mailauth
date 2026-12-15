@@ -37,7 +37,12 @@ jobs:
           else
             test $? -eq 1
           fi
-          mailauth lint examples/records.txt --dns examples/dns.json --json > /dev/null
+          if mailauth lint examples/records.txt --dns examples/dns.json --json > /dev/null; then
+            echo "expected JSON example records to exit 1" >&2
+            exit 1
+          else
+            test $? -eq 1
+          fi
           mailauth key "v=DKIM1; k=ed25519; p=MCowBQYDK2VwAyEAAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=" > /dev/null
           if mailauth key "v=DKIM1; k=rsa" > /dev/null 2>&1; then
             echo "expected missing p tag to exit 2" >&2
